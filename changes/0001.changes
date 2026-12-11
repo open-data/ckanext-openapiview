@@ -1,0 +1,1 @@
+Github workflow for `pyright` now uses Python version: `3.12.12`, PIP version: `26.3.1`, and Setuptools version: `81.0.0`
