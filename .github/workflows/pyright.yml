@@ -2,7 +2,9 @@ name: Check types
 on: [pull_request]
 env:
   NODE_VERSION: '18'
-  PYTHON_VERSION: '3.9'
+  PYTHON_VERSION: '3.12.12'
+  PIP_VERSION: '26.3.1'
+  SETUP_TOOLS_VERSION: '81.0.0'
 
 permissions:
   contents: read
@@ -27,11 +29,11 @@ jobs:
             mkdir -p /home/runner/work/app/src/ckanext-openapiview
             cp -R . /home/runner/work/app/src/ckanext-openapiview
             source /home/runner/work/app/bin/activate
-            pip install --upgrade setuptools==70.0.0
-            pip install --upgrade pip==23.2.1
+            pip install --upgrade setuptools==${{ env.SETUP_TOOLS_VERSION }}
+            pip install --upgrade pip==${{ env.PIP_VERSION }}
             pip install -e 'git+https://github.com/ckan/ckan@master#egg=ckan' -r 'https://raw.githubusercontent.com/ckan/ckan/master/requirements.txt' -r 'https://raw.githubusercontent.com/ckan/ckan/master/dev-requirements.txt'
             pip install -e /home/runner/work/app/src/ckanext-openapiview/.
-            pip install --upgrade setuptools==44.1.0
+            pip install --upgrade setuptools==${{ env.SETUP_TOOLS_VERSION }}
             find /home/runner/work/app -name '*.pyc' -delete
       - name: Install node deps
         if: steps.pydepends.outcome == 'success'
